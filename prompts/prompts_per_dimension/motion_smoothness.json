@@ -1,0 +1,12 @@
+[
+    {"prompt_en": "A dancer performing a graceful pirouette", "dimension": "motion_smoothness"},
+    {"prompt_en": "A ball rolling smoothly down a slope", "dimension": "motion_smoothness"},
+    {"prompt_en": "Ocean waves crashing gently on the shore", "dimension": "motion_smoothness"},
+    {"prompt_en": "A flag waving steadily in the wind", "dimension": "motion_smoothness"},
+    {"prompt_en": "A person doing tai chi in a park at sunrise", "dimension": "motion_smoothness"},
+    {"prompt_en": "Clouds drifting slowly across the sky", "dimension": "motion_smoothness"},
+    {"prompt_en": "A gymnast performing on a balance beam", "dimension": "motion_smoothness"},
+    {"prompt_en": "A river flowing smoothly through a valley", "dimension": "motion_smoothness"},
+    {"prompt_en": "A pendulum swinging back and forth", "dimension": "motion_smoothness"},
+    {"prompt_en": "A skater gliding across an ice rink", "dimension": "motion_smoothness"}
+]
