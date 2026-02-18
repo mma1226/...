@@ -1,0 +1,12 @@
+[
+    {"prompt_en": "A dog running through a field of flowers", "dimension": "subject_consistency"},
+    {"prompt_en": "A cat sitting on a windowsill watching the rain", "dimension": "subject_consistency"},
+    {"prompt_en": "A person walking along a beach at sunset", "dimension": "subject_consistency"},
+    {"prompt_en": "A red car driving down a highway", "dimension": "subject_consistency"},
+    {"prompt_en": "A bird flying across a blue sky", "dimension": "subject_consistency"},
+    {"prompt_en": "A horse galloping in an open meadow", "dimension": "subject_consistency"},
+    {"prompt_en": "A child riding a bicycle in a park", "dimension": "subject_consistency"},
+    {"prompt_en": "A fish swimming in a coral reef", "dimension": "subject_consistency"},
+    {"prompt_en": "A butterfly landing on a flower", "dimension": "subject_consistency"},
+    {"prompt_en": "A robot walking through a futuristic city", "dimension": "subject_consistency"}
+]

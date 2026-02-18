@@ -1,0 +1,12 @@
+[
+    {"prompt_en": "A beautiful sunset over the ocean with golden light", "dimension": "aesthetic_quality"},
+    {"prompt_en": "Cherry blossoms falling in a traditional Japanese garden", "dimension": "aesthetic_quality"},
+    {"prompt_en": "Northern lights dancing over a snowy mountain landscape", "dimension": "aesthetic_quality"},
+    {"prompt_en": "A serene lake reflecting autumn foliage", "dimension": "aesthetic_quality"},
+    {"prompt_en": "Cinematic aerial view of a vast desert with sand dunes", "dimension": "aesthetic_quality"},
+    {"prompt_en": "A misty forest with sunbeams filtering through tall trees", "dimension": "aesthetic_quality"},
+    {"prompt_en": "Fireworks exploding over a city skyline at night", "dimension": "aesthetic_quality"},
+    {"prompt_en": "A field of lavender swaying in the wind under blue sky", "dimension": "aesthetic_quality"},
+    {"prompt_en": "Underwater scene of a vibrant coral reef with tropical fish", "dimension": "aesthetic_quality"},
+    {"prompt_en": "A cozy cabin in the woods during a gentle snowfall", "dimension": "aesthetic_quality"}
+]

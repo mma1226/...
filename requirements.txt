@@ -1,0 +1,7 @@
+# Upstream VBench packages
+vbench>=0.1.5
+vbench2>=0.1.1
+
+# PyTorch (install with CUDA support for GPU evaluation)
+torch>=2.0.0
+torchvision>=0.15.0
