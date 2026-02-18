@@ -1,26 +1,26 @@
-"""Setup configuration for VBench."""
+"""Setup configuration for VBench runner."""
 
 from setuptools import setup, find_packages
 
 with open("README.md", encoding="utf-8") as f:
     long_description = f.read()
 
-with open("requirements.txt", encoding="utf-8") as f:
-    requirements = [
-        line.strip() for line in f if line.strip() and not line.startswith("#")
-    ]
-
 setup(
-    name="vbench",
+    name="vbench-runner",
     version="1.0.0",
     author="VBench Team",
-    description="Comprehensive Benchmark Suite for Video Generative Models",
+    description="Runner and CLI wrapper for VBench video generation benchmarks",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/mma1226/VBench",
     packages=find_packages(),
     python_requires=">=3.9",
-    install_requires=requirements,
+    install_requires=[
+        "vbench>=0.1.5",
+        "vbench2>=0.1.1",
+        "torch>=2.0.0",
+        "torchvision>=0.15.0",
+    ],
     classifiers=[
         "Development Status :: 4 - Beta",
         "Intended Audience :: Science/Research",
@@ -33,7 +33,7 @@ setup(
     ],
     entry_points={
         "console_scripts": [
-            "vbench=scripts.run_evaluation:main",
+            "vbench-run=scripts.run_evaluation:main",
         ],
     },
 )

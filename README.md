@@ -5,130 +5,136 @@
 [![PyPI](https://img.shields.io/pypi/v/vbench)](https://pypi.org/project/vbench/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
 
-VBench is a comprehensive benchmark suite for evaluating video generative models. It provides a systematic, multi-dimensional evaluation framework that decomposes video generation quality into specific, hierarchical dimensions, each with tailored prompts and evaluation methods.
-
-## Highlights
-
-- **VBench**: 16 evaluation dimensions for text-to-video generation
-- **VBench++**: Extended evaluation across multiple video generation tasks (IEEE TPAMI 2025)
-- **VBench-2.0**: Advanced evaluation of intrinsic faithfulness, including commonsense, physics, human motion, and creative composition
-
-## Evaluation Dimensions
-
-### VBench (Original 16 Dimensions)
-
-| Category | Dimensions |
-|----------|-----------|
-| **Video Quality** | Subject Consistency, Background Consistency, Temporal Flickering, Motion Smoothness, Dynamic Degree, Aesthetic Quality, Imaging Quality |
-| **Video-Text Alignment** | Object Class, Multiple Objects, Human Action, Color, Spatial Relationship, Scene, Appearance Style, Temporal Style, Overall Consistency |
-
-### VBench-2.0 (Advanced Dimensions)
-
-| Category | Dimensions |
-|----------|-----------|
-| **Commonsense** | Thermodynmaics, Fluid Dynamics, Optics, Material Properties |
-| **Physics** | Gravity, Collision, Object Permanence |
-| **Human** | Anatomy, Motion Naturalness, Facial Expressions |
-| **Composition** | Multi-object Interaction, Scene Composition, Creative Consistency |
+This repository provides a runner and CLI wrapper around the upstream [Vchitect/VBench](https://github.com/Vchitect/VBench) packages for evaluating video generative models.
 
 ## Installation
-
-### From PyPI
-
-```bash
-pip install vbench
-```
-
-### From Source
-
-```bash
-git clone https://github.com/mma1226/VBench.git
-cd VBench
-pip install -e .
-```
-
-### Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
+Or install as a package:
+
+```bash
+pip install -e .
+```
+
+This installs the upstream `vbench` and `vbench2` packages along with a `vbench-run` CLI.
+
+### GPU Support
+
+VBench requires PyTorch with CUDA. Install the appropriate version for your system:
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+```
+
+### Additional Dependencies
+
+Some dimensions require `detectron2`:
+
+```bash
+pip install 'git+https://github.com/facebookresearch/detectron2.git'
+```
+
 ## Quick Start
 
-### Evaluate a Model on Standard Benchmark
+### Python API (VBench v1)
 
 ```python
+import torch
 from vbench import VBench
 
-bench = VBench(device="cuda")
+device = torch.device("cuda")
+my_vbench = VBench(device, "path/to/VBench_full_info.json", "./results/")
 
-# Evaluate on all dimensions
-results = bench.evaluate(
-    videos_path="path/to/generated/videos",
-    dimension="all"
-)
-
-# Evaluate on specific dimensions
-results = bench.evaluate(
-    videos_path="path/to/generated/videos",
-    dimension=["subject_consistency", "aesthetic_quality"]
-)
-```
-
-### Evaluate Custom Videos
-
-```python
-from vbench import VBench
-
-bench = VBench(device="cuda")
-
-results = bench.evaluate(
-    videos_path="path/to/your/videos",
+# Evaluate specific dimensions on your videos
+my_vbench.evaluate(
+    videos_path="path/to/generated/videos/",
+    name="my_model",
+    dimension_list=["subject_consistency", "aesthetic_quality"],
     mode="custom_input",
-    dimension=["imaging_quality", "motion_smoothness"]
 )
 ```
 
-### VBench-2.0 Evaluation
+### Python API (VBench-2.0)
 
 ```python
+import torch
 from vbench2 import VBench2
 
-bench = VBench2(device="cuda")
+device = torch.device("cuda")
+my_vbench2 = VBench2(device, "path/to/VBench2_full_info.json", "./results_v2/")
 
-results = bench.evaluate(
-    videos_path="path/to/generated/videos",
-    dimension=["physics", "commonsense"]
+my_vbench2.evaluate(
+    videos_path="path/to/generated/videos/",
+    name="my_model",
+    dimension_list=["Human_Anatomy", "Mechanics"],
+    mode="custom_input",
 )
 ```
+
+### CLI
+
+```bash
+# VBench v1 - evaluate specific dimensions
+vbench-run v1 --videos_path ./my_videos/ --dimension subject_consistency aesthetic_quality
+
+# VBench v1 - evaluate all dimensions
+vbench-run v1 --videos_path ./my_videos/ --dimension all
+
+# VBench-2.0
+vbench-run v2 --videos_path ./my_videos/ --dimension Human_Anatomy Mechanics
+
+# Use CPU
+vbench-run v1 --videos_path ./my_videos/ --dimension aesthetic_quality --device cpu
+
+# Custom prompts
+vbench-run v1 --videos_path ./my_videos/ --prompt_file prompts.json --dimension subject_consistency
+
+# Verbose output
+vbench-run v1 --videos_path ./my_videos/ --dimension all --verbose
+```
+
+You can also use the upstream CLI directly:
+
+```bash
+# Upstream VBench CLI (installed with pip install vbench)
+vbench evaluate --videos_path ./my_videos/ --dimension subject_consistency --mode custom_input
+
+# Upstream VBench-2.0 CLI (installed with pip install vbench2)
+vbench2 evaluate --videos_path ./my_videos/ --dimension Human_Anatomy --mode custom_input
+```
+
+## VBench v1 Dimensions (16)
+
+| Category | Dimensions |
+|----------|-----------|
+| **Video Quality** | subject_consistency, background_consistency, temporal_flickering, motion_smoothness, dynamic_degree, aesthetic_quality, imaging_quality |
+| **Video-Text Alignment** | object_class, multiple_objects, human_action, color, spatial_relationship, scene, appearance_style, temporal_style, overall_consistency |
+
+## VBench-2.0 Dimensions (18)
+
+| Category | Dimensions |
+|----------|-----------|
+| **Human** | Human_Anatomy, Human_Identity, Human_Clothes, Human_Interaction |
+| **Composition** | Composition, Complex_Landscape, Complex_Plot, Diversity |
+| **Motion** | Dynamic_Spatial_Relationship, Dynamic_Attribute, Motion_Order_Understanding, Camera_Motion, Motion_Rationality |
+| **Physics** | Mechanics, Thermotics, Material |
+| **Consistency** | Instance_Preservation, Multi-View_Consistency |
 
 ## Project Structure
 
 ```
 VBench/
-├── vbench/                    # Core VBench evaluation library
-│   ├── __init__.py
-│   ├── evaluate.py            # Main evaluation pipeline
-│   ├── dimensions/            # Evaluation dimension implementations
-│   └── utils.py               # Utility functions
-├── vbench2/                   # VBench-2.0 evaluation library
-│   ├── __init__.py
-│   ├── evaluate.py
-│   └── dimensions/
+├── scripts/                   # CLI wrapper
+│   └── run_evaluation.py      # vbench-run entry point
 ├── prompts/                   # Evaluation prompt suites
-│   ├── prompts_per_dimension/ # Dimension-specific prompt lists
-│   └── README.md
-├── scripts/                   # Evaluation scripts
+│   └── prompts_per_dimension/
 ├── setup.py
 ├── requirements.txt
 └── README.md
 ```
-
-## Supported Models
-
-VBench maintains an active leaderboard evaluating 40+ video generation models, including:
-
-- Sora, Kling, CogVideo, Gen-3, Pika, Runway, and many more
 
 ## Citation
 
@@ -148,13 +154,6 @@ If you use VBench in your research, please cite:
     journal={IEEE Transactions on Pattern Analysis and Machine Intelligence},
     year={2025}
 }
-
-@article{huang2025vbench2,
-    title={{VBench-2.0}: Advancing Video Generation Benchmark Suite for Intrinsic Faithfulness},
-    author={Huang, Ziqi and Zhang, Fan and others},
-    journal={arXiv preprint},
-    year={2025}
-}
 ```
 
 ## License
@@ -163,4 +162,4 @@ This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENS
 
 ## Acknowledgments
 
-This project is built upon the work of the [Vchitect](https://github.com/Vchitect) team. Special thanks to all contributors and the video generation research community.
+This project wraps the upstream [Vchitect/VBench](https://github.com/Vchitect/VBench) packages. All evaluation logic and pretrained models are provided by the upstream project.
