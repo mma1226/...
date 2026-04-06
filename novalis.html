@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asics Novalis – KIKO KOSTADINOV</title>
+  <link rel="icon" href="assets/img/favicon.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/novalis.css">
+</head>
+<body>
+
+  <!-- Top Banner -->
+  <div class="banner" id="banner">
+    <p>Pay the flexible way—Klarna is now available. Free DHL express on orders over &pound;300.</p>
+    <button class="banner-close" id="bannerClose" aria-label="Close banner">&times;</button>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav">
+      <ul class="nav-links">
+        <li><a href="#">Men</a></li>
+        <li><a href="#">Women</a></li>
+        <li><a href="#">Dante</a></li>
+        <li><a href="#" class="active">Asics Novalis</a></li>
+      </ul>
+      <a href="#" class="logo">KIKO KOSTADINOV</a>
+      <a href="#" class="cart" id="cartBtn">Cart (0)</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title">NOVALIS</h1>
+    <p class="hero-subtitle">ASICS &times; KIKO KOSTADINOV</p>
+  </section>
+
+  <!-- Category Filter -->
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="footwear">Footwear</button>
+    <button class="filter-btn" data-filter="outerwear">Outerwear</button>
+    <button class="filter-btn" data-filter="bottoms">Bottoms</button>
+    <button class="filter-btn" data-filter="knitwear">Knitwear</button>
+    <button class="filter-btn" data-filter="tops">Tops</button>
+    <button class="filter-btn" data-filter="accessories">Accessories</button>
+  </div>
+
+  <!-- Product Grid -->
+  <main class="product-grid" id="productGrid">
+    <!-- Products injected by JS -->
+  </main>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-body">
+        <div class="modal-image" id="modalImage"></div>
+        <div class="modal-info">
+          <h2 id="modalName"></h2>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-color" id="modalColor"></p>
+          <div class="modal-sizes" id="modalSizes"></div>
+          <button class="add-to-cart-btn" id="addToCartBtn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Cart</h3>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">&pound;0</span>
+      </div>
+      <button class="checkout-btn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#">Imprint</a></li>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Stores</a></li>
+          <li><a href="#">Terms and Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Previous Collections</h4>
+        <ul>
+          <li><a href="#">AW26</a></li>
+          <li><a href="#">SS26</a></li>
+          <li><a href="#">AW25</a></li>
+          <li><a href="#">SS25</a></li>
+          <li><a href="#">AW24</a></li>
+          <li><a href="#">SS24</a></li>
+          <li><a href="#">AW23</a></li>
+          <li><a href="#">SS23</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 KIKO KOSTADINOV. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/novalis.js"></script>
+</body>
+</html>
